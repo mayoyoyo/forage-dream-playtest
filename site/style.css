@@ -271,3 +271,8 @@ dialog #cancel { background: transparent; color: #19594a; }
 dialog button:disabled { opacity: .55; cursor: wait; }
 dialog :focus-visible { outline: 3px solid #ba6612; outline-offset: 2px; }
 dialog progress { width: 100%; accent-color: #19594a; }
+details { margin-bottom: 1.5rem; }
+summary { cursor: pointer; font-size: 1.15rem; color: #ffda89; font-weight: 850; }
+details ul { padding-left: 1.3rem; margin-bottom: 0; }
+details li { margin-top: .6rem; }
+.licenses { display: inline-block; font-size: .9rem; margin-left: 1rem; text-underline-offset: .2em; color: #fcebd3; }

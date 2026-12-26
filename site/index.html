@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-release="0.2.0">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,8 +10,8 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="icon" href="forage_dream.png">
   <link rel="preload" href="breeserif.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script src="download.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=0.2.0-native">
+  <script src="download.js?v=0.2.0-native" defer></script>
 </head>
 <body>
   <main>
@@ -30,11 +30,11 @@
         <nav aria-label="Game downloads">
           <button type="button" data-platform="mac">
             <img src="apple.svg" alt="">
-            <span>Download for Mac<small>Apple silicon &amp; Intel · 173 MB</small></span>
+            <span>Download for Mac<small>Apple silicon &amp; Intel · DMG · 174 MB</small></span>
           </button>
           <button type="button" data-platform="windows">
             <img src="windows.svg" alt="">
-            <span>Download for Windows<small>64-bit (x86-64) · 150 MB</small></span>
+            <span>Download for Windows<small>64-bit · EXE · 229 MB</small></span>
           </button>
           <noscript>Enable JavaScript to unlock the playtest downloads.</noscript>
         </nav>
@@ -49,10 +49,11 @@
         <a href="https://youtu.be/UA_0UuEV7ac">Watch on YouTube ↗</a>
       </div>
       <div class="help">
+        <details><summary>What’s new in v0.2.0</summary><ul><li>Host a room before naming your restaurant and choose your characters together.</li><li>Plan dinner across Food, Drinks and Overview. Choose a fruit before starting a cask.</li><li>See food and drink sales separately and preview the Workshop before paying the loan.</li><li>Finish Buster’s three trials to earn a free shift.</li></ul></details>
         <section>
           <h2>Getting started</h2>
-          <p><strong>Mac</strong> &nbsp; Unzip and open Forage Dream. macOS may block this playtest because Apple hasn’t notarized it.</p>
-          <p><strong>Windows</strong> &nbsp; Choose <b>Extract All</b>. Keep the files together and run <b>Forage Dream.exe</b>. This unsigned build hasn’t been tested on Windows yet.</p>
+          <p><strong>Mac</strong> &nbsp; Open the DMG and drag <b>Forage Dream</b> to Applications. macOS may block this playtest because Apple hasn’t notarized it.</p>
+          <p><strong>Windows</strong> &nbsp; Run the downloaded EXE. This unsigned build hasn’t been tested on Windows yet.</p>
         </section>
         <section>
           <h2>Playing together</h2>
@@ -66,6 +67,7 @@
           </svg>
           Email playtest feedback
         </a>
+        <a class="licenses" href="notices.txt">Licenses</a>
       </div>
     </div>
   </main>

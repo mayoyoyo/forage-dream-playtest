@@ -2,6 +2,7 @@
 
 // Only encrypted, individually authenticated pieces are hosted. The shared
 // playtest password stays on this device, even when a download is retried.
+const release = 'v' + document.documentElement.dataset.release
 const dialog = document.createElement('dialog')
 dialog.setAttribute('aria-labelledby','download-title')
 dialog.innerHTML = `
@@ -15,7 +16,7 @@ dialog.innerHTML = `
     <footer>
       <button type="button" id="cancel">Cancel</button>
       <button type="submit" id="get">Download</button>
-      <a hidden id="save">Save ZIP</a>
+      <a hidden id="save">Save file</a>
     </footer>
   </form>`
 document.body.appendChild(dialog)
@@ -73,7 +74,7 @@ async function unlock(info, secret, signal) {
   const chunks = []
   let complete = 0
   async function readPiece(i) {
-    const response = await request('v0.2.0/'+info.parts[i], signal)
+    const response = await request(release+'/'+info.parts[i], signal)
     const encrypted = await response.arrayBuffer()
     const iv = new Uint8Array(12)
     iv.set(bytes(info.prefix))
@@ -87,7 +88,7 @@ async function unlock(info, secret, signal) {
     signal.throwIfAborted()
     complete += chunks[i].byteLength
     meter.value = Math.floor(complete*100/info.size)
-    statusLine.textContent = 'Preparing your ZIP · '+meter.value+'%'
+    statusLine.textContent = 'Downloading · '+meter.value+'%'
   }
   await readPiece(0)
   meter.hidden = false
@@ -97,9 +98,9 @@ async function unlock(info, secret, signal) {
   }
   await Promise.all([stream(),stream(),stream()])
   signal.throwIfAborted()
-  const zip = new Blob(chunks, {type:'application/zip'})
-  if (zip.size !== info.size) throw Error('Incomplete')
-  return zip
+  const file = new Blob(chunks, {type:'application/octet-stream'})
+  if (file.size !== info.size) throw Error('Incomplete')
+  return file
 }
 
 dialog.querySelector('form').onsubmit = async event => {
@@ -113,16 +114,16 @@ dialog.querySelector('form').onsubmit = async event => {
   cancel.focus()
   statusLine.textContent = 'Checking password…'
   try {
-    const response = await request('downloads.json',controller.signal)
+    const response = await request('downloads.json?native='+release,controller.signal)
     const info = (await response.json())[platform]
-    const zip = await unlock(info, secret, controller.signal)
+    const file = await unlock(info, secret, controller.signal)
     if (job !== controller) return
-    save.href = URL.createObjectURL(zip)
+    save.href = URL.createObjectURL(file)
     save.download = info.file
     submit.hidden = true
     save.hidden = false
     cancel.textContent = 'Done'
-    statusLine.textContent = 'Ready. If the download didn’t start, choose Save ZIP.'
+    statusLine.textContent = 'Ready. If the download didn’t start, choose Save file.'
     save.click()
   } catch (error) {
     if (job !== controller) return
