@@ -1,0 +1,38 @@
+name: Publish playtest
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment:
+      name: github-pages
+      url: ${{ steps.publication.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - name: Verify encrypted playtest files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          mkdir -p site/v0.2.0
+          gh release download v0.2.0 --pattern '*.fd' --dir site/v0.2.0 --repo "$GITHUB_REPOSITORY"
+          cd site/v0.2.0
+          sha256sum --check ../../encrypted.sha256
+          test "$(find . -type f | wc -l)" -eq "$(wc -l < ../../encrypted.sha256)"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - id: publication
+        uses: actions/deploy-pages@v4
