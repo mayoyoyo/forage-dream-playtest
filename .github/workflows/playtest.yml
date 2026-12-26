@@ -29,7 +29,14 @@ jobs:
           version="$(cat site/version.txt)"
           [[ "$version" =~ ^[0-9]+[.][0-9]+[.][0-9]+$ ]]
           mkdir -p "site/v$version"
-          gh release download "v$version" --pattern 'native-*.fd' --dir "site/v$version" --repo "$GITHUB_REPOSITORY"
+          # An updated playtest can keep the same public version. Use only its current files.
+          parts=()
+          while read -r digest file; do
+            [[ "$file" =~ ^native-([a-z0-9]+-)?(mac|windows)-[0-9]+[.]fd$ ]]
+            parts+=(--pattern "$file")
+          done < encrypted.sha256
+          test "${#parts[@]}" -gt 0
+          gh release download "v$version" "${parts[@]}" --dir "site/v$version" --repo "$GITHUB_REPOSITORY"
           cd "site/v$version"
           sha256sum --check ../../encrypted.sha256
           test "$(find . -type f | wc -l)" -eq "$(wc -l < ../../encrypted.sha256)"

@@ -114,7 +114,7 @@ dialog.querySelector('form').onsubmit = async event => {
   cancel.focus()
   statusLine.textContent = 'Checking password…'
   try {
-    const response = await request('downloads.json?native='+release,controller.signal)
+    const response = await request('downloads.json?r2='+release,controller.signal)
     const info = (await response.json())[platform]
     const file = await unlock(info, secret, controller.signal)
     if (job !== controller) return
