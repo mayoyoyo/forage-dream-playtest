@@ -1,0 +1,44 @@
+{
+  "mac": {
+    "file": "Forage-Dream-0.2.0-Mac.zip",
+    "size": 172993021,
+    "sha256": "6c6dc1145294682ee1c4427e722a27030675743291f9af0ef7b47299f55cfd36",
+    "rounds": 1200000,
+    "salt": "0fZo8rQWl5qGZm5kWqiBY2teV86vg1Cq",
+    "prefix": "9CXgLrJw2uU=",
+    "parts": [
+      "mac-0.fd",
+      "mac-1.fd",
+      "mac-2.fd",
+      "mac-3.fd",
+      "mac-4.fd",
+      "mac-5.fd",
+      "mac-6.fd",
+      "mac-7.fd",
+      "mac-8.fd",
+      "mac-9.fd",
+      "mac-10.fd",
+      "mac-11.fd"
+    ]
+  },
+  "windows": {
+    "file": "Forage-Dream-0.2.0-Windows.zip",
+    "size": 150378025,
+    "sha256": "9fe473f512807662d6d08d818acd7cee7bd16f0ea4337552a9ddbbf5c1ca1b0b",
+    "rounds": 1200000,
+    "salt": "pbTdKtmzyWkya0M3tyHOtEng7Q0gjOWo",
+    "prefix": "nPmCXT8tei4=",
+    "parts": [
+      "windows-0.fd",
+      "windows-1.fd",
+      "windows-2.fd",
+      "windows-3.fd",
+      "windows-4.fd",
+      "windows-5.fd",
+      "windows-6.fd",
+      "windows-7.fd",
+      "windows-8.fd",
+      "windows-9.fd"
+    ]
+  }
+}

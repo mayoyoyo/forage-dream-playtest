@@ -1,0 +1,273 @@
+@font-face {
+  font-family: "Bree Serif";
+  src: url("breeserif.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Nunito;
+  src: url("nunito.ttf") format("truetype");
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #0a2c2e;
+  color: #fff6de;
+  font: 600 1.05rem/1.5 Nunito, system-ui, sans-serif;
+}
+
+header {
+  background:
+    linear-gradient(90deg, #08292cdc 0%, #08292ccc 25%, #08292c00 58%),
+    url("forage.webp") center right / cover no-repeat;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  min-height: clamp(39rem, 54vw, 90svh);
+  padding: clamp(2rem, 3vw, 4rem) 0;
+}
+
+.menu {
+  text-align: center;
+  width: clamp(22rem, 33vw, 31rem);
+  margin-left: max(5vw, (100% - 96rem) / 2);
+}
+
+h1 {
+  margin: 0;
+  font: 400 132px "Bree Serif", Georgia, serif;
+}
+
+h1 svg {
+  display: block;
+  width: 100%;
+  fill: #fff0c4;
+  filter: drop-shadow(0 3px #0a2326);
+}
+
+h1 text {
+  paint-order: stroke;
+  stroke-width: 2px;
+  stroke: #fff0c4;
+  text-shadow: 0 4px #b37f3c;
+}
+
+h1 text:last-child {
+  fill: #ffcc72;
+  stroke: #ffcc72;
+  text-shadow: 0 4px #9f511d;
+}
+
+.version {
+  color: #ffda89;
+  white-space: nowrap;
+  font-size: .94rem;
+  line-height: 1.25;
+  text-transform: uppercase;
+  font-weight: 900;
+  letter-spacing: .13em;
+  margin: .85rem auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.version::before,
+.version::after {
+  content: "";
+  width: 14%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ffcc72);
+}
+.version::after { transform: rotate(180deg); }
+
+.pitch {
+  margin: 0 auto 1.45rem;
+  font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+  text-wrap: balance;
+  text-shadow: 0 2px 3px #08292c;
+  font-weight: 750;
+}
+
+nav { display: grid; grid-template-columns: minmax(0, 1fr); gap: .65rem; }
+
+nav button {
+  width: 100%;
+  min-height: 4rem;
+  border: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 4%;
+  padding: 0 5% .8% 7%;
+  font: 400 clamp(1.45rem, 2.15vw, 2rem)/1.2 "Bree Serif", Georgia, serif;
+  color: #432615;
+  text-decoration: none;
+  background: url("trail_signs.svg") center 55.56% / 100% 280% no-repeat;
+  aspect-ratio: 368 / 80;
+  transition: transform .15s ease;
+}
+
+nav img {
+  width: 9%;
+  height: auto;
+  flex-shrink: 0;
+  filter: opacity(.8);
+}
+
+small {
+  display: block;
+  margin-top: .12rem;
+  font: 850 clamp(.84rem, 1.05vw, 1rem)/1.3 Nunito, system-ui, sans-serif;
+  color: #633012;
+}
+
+nav button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+  border-radius: .75rem;
+}
+
+@media (hover: hover) {
+  nav button:hover { filter: brightness(1.08); transform: translateY(-3px); }
+}
+
+nav button:active { transform: translateY(2px); }
+
+.guide {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  margin: auto;
+  max-width: 80rem;
+  padding: 2.8rem 5vw 3.5rem;
+}
+
+.trailer { text-align: center; }
+
+iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 1rem;
+  background: #061e20;
+}
+
+.trailer a {
+  display: inline-block;
+  color: #fff0c4;
+  padding: .7rem;
+  text-underline-offset: .2em;
+  font-weight: 750;
+}
+
+.help section + section { margin-top: 1.5rem; }
+
+.feedback {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  font-weight: 850;
+  color: #ffda89;
+  text-underline-offset: .2em;
+  margin-top: 1rem;
+  padding: .7rem 0;
+}
+
+.feedback svg { width: 1.4rem; }
+
+h2 {
+  margin: 0;
+  color: #ffda89;
+  font: 400 1.9rem/1.2 "Bree Serif", Georgia, serif;
+}
+
+.guide p { margin: .8rem 0 0; }
+strong, b { font-weight: 900; }
+strong { color: #ffda89; }
+
+@media (max-width: 65rem) {
+  header {
+    background-image:
+      linear-gradient(90deg, #08292cfa 0%, #08292ce6 37%, transparent 73%),
+      url("forage.webp");
+  }
+  .menu { margin-left: 4vw; }
+}
+
+@media (max-width: 48rem) {
+  header {
+    min-height: 0;
+    padding: 0 0 2rem;
+    background:
+      linear-gradient(0deg, #0a2c2e 0%, transparent 40%) top / 100% 69vw no-repeat,
+      url("forage.webp") right top / auto 69vw no-repeat;
+  }
+
+  .menu {
+    width: min(92%, 25rem);
+    margin: auto;
+    padding-top: 1px;
+  }
+
+  h1 {
+    width: min(69vw, 19rem);
+    margin: 48vw auto 0;
+  }
+
+  .pitch { margin-bottom: 1rem; font-size: clamp(.93rem, 4.55vw, 1.15rem); }
+  nav { gap: .5rem; }
+  nav button { font-size: clamp(1.18rem, 6vw, 1.65rem); }
+  small { font-size: clamp(.75rem, 3.5vw, .96rem); }
+
+  .guide {
+    border-top: 1px solid #ffda8959;
+    grid-template-columns: 1fr;
+    max-width: 30rem;
+    padding: 1.8rem 7vw 2.8rem;
+  }
+
+  h2 { font-size: 1.65rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  nav button { transition: none; }
+  nav button:hover, nav button:active { transform: none; }
+}
+
+dialog {
+  color: #113e38;
+  width: min(92vw, 27rem);
+  padding: clamp(1.2rem,5vw,2rem);
+  background: #fff4d6;
+  border: 2px solid #ffce78;
+  border-radius: 1.45rem;
+  box-shadow: 0 1rem 4rem #03262380;
+}
+dialog::backdrop { background: #061e20bc; }
+dialog h2 { color: #12473e; font-size: 1.7rem; margin-bottom: 1.4rem; }
+dialog label { font-weight: 850; }
+dialog input, dialog button, dialog a {
+  font: inherit;
+  border: 2px solid #19594a;
+  border-radius: .8rem;
+  padding: .64rem .85rem;
+}
+dialog input { width: 100%; margin-top: .3rem; background: #fffdf5; color: #102f29; }
+dialog input:disabled { display: none; }
+dialog:has(input:disabled) label { display: none; }
+dialog p { font-size: .95rem; margin: .6rem 0 1.3rem; }
+dialog footer { display: flex; justify-content: space-between; gap: .6rem; }
+dialog button, dialog a { cursor: pointer; background: #19594a; color: #fff4d6; text-decoration: none; font-weight: 850; }
+dialog #cancel { background: transparent; color: #19594a; }
+dialog button:disabled { opacity: .55; cursor: wait; }
+dialog :focus-visible { outline: 3px solid #ba6612; outline-offset: 2px; }
+dialog progress { width: 100%; accent-color: #19594a; }

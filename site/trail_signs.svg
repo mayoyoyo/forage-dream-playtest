@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1104" height="672" viewBox="0 0 368 224">
+  <defs>
+    <linearGradient id="pine" x1="0" y1="0" x2=".04" y2="1">
+      <stop stop-color="#216055"/><stop offset=".44" stop-color="#16483d"/><stop offset="1" stop-color="#0e352f"/>
+    </linearGradient>
+    <linearGradient id="maple" x1="0" y1="0" x2=".04" y2="1">
+      <stop stop-color="#ffe698"/><stop offset=".48" stop-color="#ffcc6b"/><stop offset="1" stop-color="#f3a340"/>
+    </linearGradient>
+    <path id="board" d="M5 13 15 5 101 4 109 6 165 4 300 5 350 4 362 12 364 36 356 39 363 41 361 63 352 71 286 70 274 68 270 71 151 70 119 72 26 71 6 65 4 52 13 49 4 48Z"/>
+    <path id="top" d="M5 13 15 5 101 4 109 6 165 4 300 5 350 4 362 12 348 9 271 10 176 8 99 11 29 9 17 10Z"/>
+    <path id="foot" d="M5 57 16 64 52 66 114 65 146 66 254 64 272 67 304 65 349 65 362 57 361 63 352 71 286 70 274 68 270 71 151 70 119 72 26 71 6 65Z"/>
+    <g id="grain">
+      <path d="m6 24 29-3 42 4-46-1-25 3zm65 34 56-3-27 4zm164-39 49-5 38 2-41 1zM275 58l36-6 49-3-9 3-37 2zm-266-8 17-5 28 2-24 1zm249-8 51-8 29 1 24-4-17 6-37-1z" fill="#fff7bb" opacity=".11"/>
+      <path d="m14 13 10-2 49 5-42-1zm175 49 71-7-30 5zm167-23-22 1 8 3zm-292-8 37 5-27-1zm249-13q19-3 26 2 6 7-12 8l-42 1 39-4q18-4 3-5z" fill="#341911" opacity=".16"/>
+    </g>
+    <radialGradient id="metal" cx=".3" cy=".16" r=".88">
+      <stop stop-color="#fff6c8"/><stop offset=".45" stop-color="#ffd070"/><stop offset="1" stop-color="#c47732"/>
+    </radialGradient>
+  </defs>
+  <!-- Two finishes on the same cut of timber. -->
+  <use href="#board" transform="translate(0 4)" fill="#081e1d" stroke="#081e1d" stroke-width="5"/>
+  <use href="#board" fill="url(#pine)" stroke="#092827" stroke-width="4"/>
+  <use href="#top" fill="#559778"/><use href="#foot" fill="#082d29"/>
+  <use href="#grain"/>
+  <g transform="translate(0 80)">
+    <use href="#board" transform="translate(0 4)" fill="#934422" stroke="#441f14" stroke-width="5"/>
+    <use href="#board" fill="url(#maple)" stroke="#793f20" stroke-width="4"/>
+    <use href="#top" fill="#fff2b8"/><use href="#foot" fill="#dc7528"/>
+    <use href="#grain"/>
+    <path d="M5 48 5 13 16 6 98 5M310 6 349 5 361 13 362 31" fill="none" stroke="#fff0af" stroke-width="2.5"/>
+  </g>
+  <!-- Continue, load, new, diary, settings, quit -->
+  <g transform="translate(0 160)" stroke="#42241d" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="rotate(-7 30 32)">
+      <path d="m11 18 24-5 16 14-1 19-19 9-19-7z" fill="#a14e2b"/>
+      <path d="m9 14 27-6 15 14-1 18-20 10-21-7z" fill="#ffc34c"/>
+      <path d="m10 16 24-5 11 9-13-4-20 5" stroke="none" fill="#fff4ac"/>
+      <path d="M24 18 40 28 24 39Z" fill="#fef1c3"/>
+    </g>
+    <g transform="translate(60) rotate(5 30 32)">
+      <path d="m6 16 16-7 16 6 15-6 1 36-16 7-16-6-16 7z" fill="#ffedb0"/>
+      <path d="m22 11 16 6v33l-16-6z" fill="#da9d57" stroke="none"/>
+      <path d="m8 41 9-9 11 4 12-12 12-3v20l-14 7-16-6-14 5z" fill="#77b65d" stroke="none"/>
+      <path d="m12 39 8-5 9 3 10-9" stroke="#fff2ba" stroke-dasharray="3 5" fill="none"/>
+      <path d="M40 32Q20 14 40 7Q59 9 40 32Z" fill="#f25637"/>
+      <circle cx="40" cy="16" r="3.6" stroke="none" fill="#fff8d6"/>
+    </g>
+    <g transform="translate(120)">
+      <path d="M8 47 17 39 32 37 45 40 53 48 41 53 18 53Z" fill="#ab592e"/>
+      <path d="m12 46 8-6h14l10 5-15-1z" stroke="none" fill="#febe68"/>
+      <path d="M30 41q1-12 10-23" stroke-width="8" fill="none"/>
+      <path d="M30 41q1-12 10-23" stroke="#8ebe30" stroke-width="4" fill="none"/>
+      <path d="M32 32Q10 38 6 14Q30 12 32 32Z" fill="#89c935"/>
+      <path d="m9 16 12 4 8 10-12-5z" stroke="none" fill="#c7e54d"/>
+      <path d="M34 27Q30 6 55 5Q55 30 34 27Z" fill="#62a62d"/>
+      <path d="m37 23 3-10 12-6-5 9z" fill="#def76a" stroke="none"/>
+    </g>
+    <g transform="translate(180) rotate(7 30 30)">
+      <path d="M12 12 46 5 50 45 17 54Q9 56 9 47V19Z" fill="#b95c36"/>
+      <path d="M15 42 46 35 46 45 16 52Q8 50 15 42Z" fill="#fff7c7"/>
+      <path d="M10 47V16Q10 11 16 10L47 4V37L16 43Q10 44 10 47Z" fill="#cf4534"/>
+      <path d="M18 11V42" stroke="#7d391f"/>
+      <path d="M27 17 38 14 39 24 28 27Z" fill="#ffd45d" stroke-width="2"/>
+      <path d="M31 44 39 42 39 57 35 53 31 57Z" fill="#68c98d" stroke-width="2"/>
+    </g>
+    <g transform="translate(240) rotate(-6 30 31)">
+      <path d="m25 5h10l2 7 5 2 6-3 6 9-5 5 1 6 6 3-2 10-9-1-3 4v6l-10 3-4-6-6-1-5 4-8-7 4-7-1-5-7-3 2-11 8 1 4-5-1-6z" fill="url(#metal)"/>
+      <circle cx="31" cy="30" r="14" fill="#ee963d" stroke="none"/>
+      <circle cx="31" cy="31" r="9" fill="#285650"/>
+      <path d="M17 28q2-11 13-12" fill="none" stroke="#fff7bc"/>
+    </g>
+    <g transform="translate(300)">
+      <path d="M9 50V22Q11 6 29 6Q49 6 51 25V50Z" fill="#f8c374"/>
+      <path d="M16 49V24Q20 11 31 13Q44 14 44 27V49Z" fill="#56332a"/>
+      <path d="M18 49V24Q22 13 34 13V55Z" fill="#e56635"/>
+      <path d="m20 25 4-6v29l-4-1z" fill="#ffac59" stroke="none"/>
+      <circle cx="29" cy="34" r="3.2" fill="#ffdf60" stroke-width="1.5"/>
+      <path d="M37 40 43 35V47H37Z" fill="#ffda71" stroke="none"/>
+    </g>
+  </g>
+</svg>

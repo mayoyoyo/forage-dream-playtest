@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Forage Dream · Playtest 0.2.0 for Mac and Windows</title>
+  <meta name="description" content="Gather ingredients by day and run a woodland restaurant by night. Download Forage Dream 0.2.0 for Mac or Windows and play solo or with a friend.">
+  <meta name="theme-color" content="#0a2c2e">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" href="forage_dream.png">
+  <link rel="preload" href="breeserif.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="download.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="menu">
+        <h1 aria-label="Forage Dream">
+          <svg aria-hidden="true" viewBox="35 44 485 310" text-anchor="middle">
+            <path d="m250 91-20-5-16-18 22 2 11 9z" fill="#9aca55"/>
+            <path d="m254 91 7-22 26-12-10 23z" fill="#e5ee77"/>
+            <text x="104 182 249 321 393 469" y="189 174 165 165 174 189" rotate="-11 -6.6 -2.2 2.2 6.6 11"><tspan font-size="154">F</tspan>orage</text>
+            <text x="134 210 272 341 433" y="321 328 330 328 321" rotate="3.7 1.8 0 -1.8 -3.7"><tspan font-size="154">D</tspan>ream</text>
+          </svg>
+        </h1>
+        <p class="version">Playtest &nbsp;·&nbsp; v0.2.0</p>
+        <p class="pitch">Forage by day. Run a restaurant by night.<br>Solo &nbsp;·&nbsp; Local co-op &nbsp;·&nbsp; Online co-op</p>
+        <nav aria-label="Game downloads">
+          <button type="button" data-platform="mac">
+            <img src="apple.svg" alt="">
+            <span>Download for Mac<small>Apple silicon &amp; Intel · 173 MB</small></span>
+          </button>
+          <button type="button" data-platform="windows">
+            <img src="windows.svg" alt="">
+            <span>Download for Windows<small>64-bit (x86-64) · 150 MB</small></span>
+          </button>
+          <noscript>Enable JavaScript to unlock the playtest downloads.</noscript>
+        </nav>
+      </div>
+    </header>
+
+    <div class="guide">
+      <div class="trailer">
+        <iframe title="Forage Dream trailer" loading="lazy"
+          src="https://www.youtube-nocookie.com/embed/UA_0UuEV7ac"
+          allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        <a href="https://youtu.be/UA_0UuEV7ac">Watch on YouTube ↗</a>
+      </div>
+      <div class="help">
+        <section>
+          <h2>Getting started</h2>
+          <p><strong>Mac</strong> &nbsp; Unzip and open Forage Dream. macOS may block this playtest because Apple hasn’t notarized it.</p>
+          <p><strong>Windows</strong> &nbsp; Choose <b>Extract All</b>. Keep the files together and run <b>Forage Dream.exe</b>. This unsigned build hasn’t been tested on Windows yet.</p>
+        </section>
+        <section>
+          <h2>Playing together</h2>
+          <p>Choose <b>New Game → Co-op</b>. Pick <b>Local co-op</b> to share a screen or <b>Host online</b> to get a room code.</p>
+          <p>Online, both players need <strong>v0.2.0</strong>. Your friend picks <b>Join room</b> and enters your code. The host keeps the save.</p>
+        </section>
+        <a class="feedback" href="mailto:hansonjaehokang@gmail.com?subject=Forage%20Dream%200.2.0%20playtest%20feedback">
+          <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+            <rect x="2" y="4" width="20" height="16" rx="3"/>
+            <path d="m3 6 9 7 9-7"/>
+          </svg>
+          Email playtest feedback
+        </a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
