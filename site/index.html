@@ -10,8 +10,8 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="icon" href="forage_dream.png">
   <link rel="preload" href="breeserif.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=0.2.2-mac-help">
-  <script src="download.js?v=0.2.2" defer></script>
+  <link rel="stylesheet" href="style.css?v=0.2.2-platform">
+  <script src="download.js?v=0.2.2-platform" defer></script>
 </head>
 <body>
   <main>
@@ -50,12 +50,23 @@
       </div>
       <div class="help">
         <details><summary>What’s new in v0.2.2</summary><ul><li>Reputation perks are spread out over the run. A fifth choice at 420 reputation includes Second wind, which refills stamina 50% faster during dinner.</li><li>Earn extra tips every 5 guests in a row solo or every 7 guests as a team in co-op. Earn 25 coins the first time, 50 the second and 75 each time after that. A lost order resets the streak. You keep what you earned.</li><li>The flame shows how close you are to the next bonus. Your dinner receipt shows how much you earned from streaks.</li><li>B no longer pauses mining or dinner. Use Start or + to pause.</li><li>You can switch back through Workshop tabs with LB, L or Shift+Tab. Tab clicks now work online too.</li><li>Removed the bread order estimate from tonight’s menu.</li></ul></details>
-        <section>
-          <h2>Install or update</h2>
-          <p><strong>Mac</strong> &nbsp; Open the DMG and drag <b>Forage Dream</b> into <b>Applications</b>. Launch it from there.</p>
-          <p>If you’re updating, quit the game first and choose <b>Replace</b>. Your saves stay on this Mac.</p>
-          <details class="mac-help">
-            <summary>Mac blocked the app? Open Anyway</summary>
+        <section id="install" aria-labelledby="install-title">
+          <h2 id="install-title">Install or update</h2>
+          <div class="platforms" role="group" aria-label="Choose your instructions">
+            <button type="button" aria-controls="setup-mac" aria-expanded="false"><img src="apple.svg" alt="">Mac</button>
+            <button type="button" aria-controls="setup-windows" aria-expanded="false"><img src="windows.svg" alt="">Windows</button>
+          </div>
+          <div id="setup-mac" hidden>
+          <p>Replacing the app keeps your saves on this Mac.</p>
+          <ol class="mac-steps">
+            <li>Save your game and quit <b>Forage Dream</b> with <b>⌘Q</b>.</li>
+            <li>Choose <b>Download for Mac</b> above. Open the new <b>v0.2.2</b> DMG in Downloads.</li>
+            <li>Drag <b>Forage Dream</b> onto the <b>Applications</b> folder in that window. Choose <b>Replace</b>.</li>
+            <li>Eject the disk image. Open <b>Forage Dream</b> from <b>Applications</b> and check for <b>v0.2.2</b> on the title screen. Select <b>Continue</b>.</li>
+          </ol>
+          <p><strong>First install?</strong> Start at step 2. You won’t see Replace. Open the app from Applications and choose New Game.</p>
+          <div class="mac-help">
+            <h3>Mac blocked the app? Open Anyway</h3>
             <p>Apple hasn’t notarized this playtest. Only continue if you trust this download.</p>
             <ol>
               <li>Try opening <b>Forage Dream</b> from Applications. Dismiss the verification alert.</li>
@@ -63,8 +74,18 @@
               <li>Find <b>Forage Dream</b>, click <b>Open Anyway</b> and confirm when prompted.</li>
             </ol>
             <p>If macOS says the app is damaged or will harm your Mac, stop. <a href="https://support.apple.com/en-us/102445" target="_blank" rel="noopener noreferrer">Apple’s guide&nbsp;↗</a></p>
-          </details>
-          <p><strong>Windows</strong> &nbsp; Run the EXE directly. To update, quit the game and use the new EXE. This build is unsigned and still needs a Windows playtest.</p>
+          </div>
+          </div>
+          <div id="setup-windows" hidden>
+            <p>Windows keeps your saves in your user account, separate from the EXE.</p>
+            <ol class="windows-steps">
+              <li>Save and quit if the game is open.</li>
+              <li>Choose <b>Download for Windows</b> above. Run <b>Forage-Dream-0.2.2-Windows.exe</b> with the same Windows account.</li>
+              <li>Check for <b>v0.2.2</b> on the title screen and choose <b>Continue</b>. Once you see your restaurant, you can delete the old EXE and update any shortcuts.</li>
+            </ol>
+            <p><strong>First install?</strong> Just run the EXE and choose New Game.</p>
+            <p>This playtest is unsigned and still needs testing on Windows.</p>
+          </div>
         </section>
         <section>
           <h2>Play with a friend</h2>

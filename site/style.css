@@ -278,8 +278,8 @@ details li { margin-top: .6rem; }
 .licenses { display: inline-block; font-size: .9rem; margin-top: 1.4rem; text-underline-offset: .2em; color: #fcebd3; }
 
 .mac-help { margin: .6rem 0 .8rem; }
-.mac-help summary { font-size: 1rem; padding: .4rem 0; }
-.mac-help summary:focus-visible, .help a:focus-visible { outline: 2px solid #ffda89; outline-offset: 3px; }
+.mac-help h3 { font-size: 1.08rem; color: #ffda89; margin: 1.2rem 0 .35rem; }
+.help a:focus-visible { outline: 2px solid #ffda89; outline-offset: 3px; }
 .mac-help ol { padding-left: 1.4rem; margin: .8rem 0; }
 .mac-help li::marker { color: #ffda89; font-weight: 850; }
 .mac-help a { color: #ffda89; font-weight: 750; text-underline-offset: .2em; }
@@ -291,3 +291,24 @@ details li { margin-top: .6rem; }
   .help { grid-area: help; }
   .report { grid-area: report; align-self: start; }
 }
+
+#install { scroll-margin-top: 1.5rem; }
+.platforms { display: flex; flex-wrap: wrap; gap: .6rem; margin: .8rem 0 .5rem; }
+.platforms button {
+  display: inline-flex; gap: .55rem; align-items: center; justify-content: center;
+  color: #fff0c4; background: #113f39; border: 1px solid #ffda8996;
+  font: inherit; font-weight: 850; padding: .55rem .95rem; border-radius: .8rem;
+  cursor: pointer; min-height: 44px;
+}
+.platforms img { width: 1.1rem; height: 1.1rem; filter: brightness(0) invert(1); }
+.platforms button[aria-expanded="true"] { background: #ffda89; color:#103e38; }
+.platforms button[aria-expanded="true"] img { filter:none; }
+.platforms button:hover { border-color: #ffda89; }
+.platforms button:focus-visible { outline: 2px solid #ffda89; outline-offset: 3px; }
+.platforms button::after { content: ""; width: .38rem; height: .38rem; transform: rotate(45deg); border: solid currentColor; border-width: 0 2px 2px 0; margin: -.18rem 0 0 .12rem; }
+.platforms button[aria-expanded="true"]::after { transform: rotate(225deg); margin-top: .18rem; }
+#install ol { margin: .9rem 0; padding-left: 1.45rem; }
+#install li { padding-left: .2rem; margin-top: .65rem; overflow-wrap: anywhere; }
+#install li::marker { color: #ffda89; font-weight: 900; }
+dialog #instructions { display: block; margin: .85rem auto 0; padding: .45rem; background: none; color: #19594a; border: none; text-decoration: underline; text-underline-offset: .18rem; font-size: .94rem; }
+dialog #instructions[hidden] { display:none; }

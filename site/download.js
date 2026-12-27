@@ -18,6 +18,7 @@ dialog.innerHTML = `
       <button type="submit" id="get">Download</button>
       <a hidden id="save">Save file</a>
     </footer>
+    <button type="button" id="instructions"></button>
   </form>`
 document.body.appendChild(dialog)
 const pass = dialog.querySelector('#pass')
@@ -30,11 +31,32 @@ const bytes = str => Uint8Array.from(atob(str), c => c.charCodeAt(0))
 const encode = s => new TextEncoder().encode(s)
 let job
 let platform
+const instructions = dialog.querySelector('#instructions')
+const choices = [...document.querySelectorAll('.platforms button')]
+let showGuide = false
+function setGuide(os) {
+  for (const choice of choices) {
+    const panel = document.getElementById(choice.getAttribute('aria-controls'))
+    const open = panel.id === 'setup-'+os
+    panel.hidden = !open
+    choice.setAttribute('aria-expanded', String(open))
+  }
+}
+for (const choice of choices) {
+  choice.addEventListener('click', () => {
+    setGuide(choice.getAttribute('aria-expanded')==='true' ? null : choice.getAttribute('aria-controls').slice(6))
+  })
+}
+instructions.onclick = () => {
+  showGuide = true
+  dialog.close()
+}
 
 function reset() {
   meter.hidden = save.hidden = true
   submit.hidden = pass.disabled = submit.disabled = false
   pass.value = ''
+  instructions.hidden = false
   cancel.textContent = 'Cancel'
   statusLine.textContent = 'Your password stays in this browser.'
 }
@@ -42,6 +64,9 @@ function reset() {
 for (const button of document.querySelectorAll('button[data-platform]')) {
   button.addEventListener('click', () => {
     platform = button.dataset.platform
+    setGuide(platform)
+    instructions.textContent = platform === 'mac' ? 'Mac setup and Open Anyway' : 'Windows setup and updates'
+    showGuide = false
     reset()
     dialog.querySelector('h2').textContent = platform === 'mac' ? 'Forage Dream for Mac' : 'Forage Dream for Windows'
     dialog.showModal()
@@ -50,9 +75,14 @@ for (const button of document.querySelectorAll('button[data-platform]')) {
 
 cancel.onclick = () => dialog.close()
 dialog.onclose = () => {
+  const reveal = showGuide || !save.hidden
   job?.abort()
   job = null
   reset()
+  if (reveal) {
+    document.querySelector('.platforms [aria-expanded="true"]').focus({preventScroll:true})
+    document.getElementById('install').scrollIntoView({block:'start'})
+  }
   if (save.hasAttribute('href')) {
     const last = save.href
     save.removeAttribute('href')
@@ -106,6 +136,7 @@ async function unlock(info, secret, signal) {
 dialog.querySelector('form').onsubmit = async event => {
   event.preventDefault()
   if (job || !pass.value || !save.hidden) return
+  instructions.hidden = true
   const controller = new AbortController()
   job = controller
   const secret = pass.value
